@@ -61,12 +61,6 @@ MCDanmaku 是一个适用于 Minecraft `26.2-snapshot-7+` 的 Fabric 客户端�
 /danmaku set <直播间ID>
 ```
 
-示例：
-
-```text
-/danmaku set 13308358
-```
-
 如果弹幕客户端已经启动，新的直播间 ID 不会立即生效，需要先停止再重新启动。
 
 ### 开始接收弹幕
