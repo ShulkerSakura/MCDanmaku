@@ -1,13 +1,14 @@
 package neko.shulker.mcdanmaku.client;
 
 import neko.shulker.mcdanmaku.Mcdanmaku;
+import neko.shulker.mcdanmaku.bilibili.BiliAuthManager;
 import neko.shulker.mcdanmaku.bilibili.BiliDanmakuClient;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.util.CommonColors;
 
 public class McdanmakuClient implements ClientModInitializer {
 
@@ -16,6 +17,9 @@ public class McdanmakuClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         BiliDanmakuClient client = Mcdanmaku.getDanmakuClient();
+        BiliAuthManager authManager = Mcdanmaku.getAuthManager();
+        DanmakuClientCommand command = new DanmakuClientCommand(client, authManager);
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> command.register(dispatcher));
         if (client != null) {
             client.setOnDanmakuCallback(msg -> {
                 Minecraft minecraft = Minecraft.getInstance();
