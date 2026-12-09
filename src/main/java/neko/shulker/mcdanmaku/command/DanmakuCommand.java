@@ -1,25 +1,24 @@
 package neko.shulker.mcdanmaku.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.context.CommandContext;
-import neko.shulker.mcdanmaku.Mcdanmaku;
 import neko.shulker.mcdanmaku.bilibili.BiliAuthManager;
 import neko.shulker.mcdanmaku.bilibili.BiliDanmakuClient;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.LongArgument;
 import net.minecraft.network.chat.Component;
 
 public class DanmakuCommand {
 
     private static BiliDanmakuClient client;
     private static BiliAuthManager authManager;
-
+    
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 Commands.literal("danmaku")
                         .then(Commands.literal("set")
-                                .then(Commands.argument("roomId", LongArgumentType.longArg(1))
+                                .then(Commands.argument("roomId", LongArgument.longArg(1))
                                         .executes(DanmakuCommand::executeSet)))
                         .then(Commands.literal("start")
                                 .executes(DanmakuCommand::executeStart))
@@ -42,7 +41,7 @@ public class DanmakuCommand {
     }
 
     private static int executeSet(CommandContext<CommandSourceStack> context) {
-        long roomId = LongArgumentType.getLong(context, "roomId");
+        long roomId = LongArgument.getLong(context, "roomId");
         if (client == null) {
             context.getSource().sendFailure(Component.literal("Danmaku client not initialized."));
             return 0;

@@ -1,9 +1,9 @@
 {
 	"required": true,
-	"package": "neko.shulker.mcdanmaku.mixin",
+	"package": "neko.shulker.mcdanmaku.client.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"mixins": [
-		"ExampleMixin"
+	"client": [
+		"ExampleClientMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

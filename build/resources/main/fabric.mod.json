@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "mcdanmaku",
+	"version": "1.0.2",
+	"name": "mcdanmaku",
+	"description": "Bilibili danmaku but in Minecraft!",
+	"authors": [
+		"NyaShulker"
+	],
+	"contact": {
+		"homepage": "https://github.com/ShulkerSakura/Mcdanmaku",
+		"sources": "https://github.com/ShulkerSakura/Mcdanmaku"
+	},
+	"license": "GPLv3.0",
+	"icon": "assets/mcdanmaku/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"neko.shulker.mcdanmaku.Mcdanmaku"
+		],
+		"client": [
+			"neko.shulker.mcdanmaku.client.McdanmakuClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
