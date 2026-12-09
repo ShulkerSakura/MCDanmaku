@@ -1,6 +1,6 @@
 # MCDanmaku
 
-MCDanmaku 是一个适用于 Minecraft `26.2-snapshot-7+` 的 Fabric 客户端模组，用于将指定 Bilibili 直播间的实时弹幕显示到游戏聊天栏中。
+MCDanmaku 是一个适用于 Minecraft 的 Fabric 客户端模组，用于将指定 Bilibili 直播间的实时弹幕显示到游戏聊天栏中。
 
 ## 功能
 
